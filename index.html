@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamza AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101522;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+header{
+ text-align:center;
+ padding:25px 5px;
+}
+.logo{
+ font-size:38px;
+ color:#a78bfa;
+ font-weight:bold;
+}
+h1{font-size:27px;margin:10px}
+p{color:#aeb8ca}
+.card{
+ background:#1c2535;
+ border:1px solid #344158;
+ padding:18px;
+ border-radius:16px;
+ margin:18px 0;
+}
+label{display:block;margin:15px 0 8px}
+textarea,select,input{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #48546a;
+ background:#111a29;
+ color:white;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:#8055ed;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ margin-top:20px;
+}
+small{color:#9da9bd}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">HAMZA AI</div>
+<h1>Hamza AI Studio</h1>
+<p>Your AI Video Creation Studio</p>
+</header>
+
+<div class="card">
+<h2>🎬 Create Your Video</h2>
+
+<label>Video Story / Prompt</label>
+<textarea id="prompt" rows="5"
+placeholder="Write your video story here..."></textarea>
+
+<label>Video Language</label>
+<select id="language">
+<option>Urdu</option>
+<option>English</option>
+<option>Hindi</option>
+</select>
+
+<label>Voice Over</label>
+<select id="voice">
+<option>Male Voice</option>
+<option>Female Voice</option>
+</select>
+
+<label>Video Duration</label>
+<select id="duration">
+<option>30 Seconds</option>
+<option>1 Minute</option>
+<option>2 Minutes</option>
+<option>3 Minutes</option>
+</select>
+
+<button onclick="createVideo()">
+✨ Create AI Video
+</button>
+<p id="status"></p>
+</div>
+
+<div class="card">
+<h3>📁 My Videos</h3>
+<p>Your created videos will appear here.</p>
+</div>
+
+<script>
+function createVideo(){
+ const prompt=document.getElementById("prompt").value;
+ if(!prompt.trim()){
+  alert("Please write your video story first!");
+  return;
+ }
+ document.getElementById("status").innerText=
+ "Your story is ready for AI video processing.";
+}
+</script>
+</body>
+</html>
