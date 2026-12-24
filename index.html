@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,110 +8,137 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#101522;
- color:white;
- font-family:Arial,sans-serif;
- padding:20px;
+ margin:0;background:#101522;color:white;
+ font-family:Arial,sans-serif;padding:18px
 }
-header{
- text-align:center;
- padding:25px 5px;
-}
-.logo{
- font-size:38px;
- color:#a78bfa;
- font-weight:bold;
-}
+header{text-align:center;padding:20px 5px}
+.logo{font-size:35px;font-weight:bold;color:#bd83ff}
 h1{font-size:27px;margin:10px}
-p{color:#aeb8ca}
+p{color:#b8b8c8}
 .card{
- background:#1c2535;
- border:1px solid #344158;
- padding:18px;
- border-radius:16px;
- margin:18px 0;
+ background:#1b2233;padding:18px;
+ border-radius:16px;margin:16px 0
 }
 label{display:block;margin:15px 0 8px}
-textarea,select,input{
- width:100%;
- padding:13px;
- border-radius:9px;
- border:1px solid #48546a;
- background:#111a29;
- color:white;
- font-size:16px;
+select,input,textarea{
+ width:100%;padding:13px;border-radius:10px;
+ background:#101522;color:white;
+ border:1px solid #414b64;font-size:16px
 }
+textarea{height:110px;resize:vertical}
 button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:10px;
- background:#8055ed;
- color:white;
- font-size:17px;
- font-weight:bold;
- margin-top:20px;
+ width:100%;padding:15px;border:0;
+ border-radius:12px;background:#9b5cff;
+ color:white;font-size:17px;font-weight:bold;
+ margin-top:15px
 }
-small{color:#9da9bd}
+button:disabled{opacity:.5}
+.option{
+ display:block;padding:14px;margin:9px 0;
+ background:#293148;border-radius:10px
+}
+.option input{width:auto}
+#preview{
+ width:100%;max-height:250px;
+ object-fit:contain;margin-top:12px;
+ display:none;border-radius:12px
+}
+footer{text-align:center;color:#888;margin:25px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">HAMZA AI</div>
+<div class="logo">✦ HAMZA AI</div>
 <h1>Hamza AI Studio</h1>
-<p>Your AI Video Creation Studio</p>
+<p>آپ کا اپنا AI ویڈیو اسٹوڈیو</p>
 </header>
 
 <div class="card">
-<h2>🎬 Create Your Video</h2>
+<h3>🎬 ویڈیو بنانے کا طریقہ</h3>
 
-<label>Video Story / Prompt</label>
-<textarea id="prompt" rows="5"
-placeholder="Write your video story here..."></textarea>
+<label class="option">
+<input type="radio" name="mode" value="text" checked>
+ Text to Video
+</label>
 
-<label>Video Language</label>
-<select id="language">
-<option>Urdu</option>
-<option>English</option>
-<option>Hindi</option>
-</select>
+<label class="option">
+<input type="radio" name="mode" value="image">
+ Image to Video
+</label>
 
-<label>Voice Over</label>
-<select id="voice">
-<option>Male Voice</option>
-<option>Female Voice</option>
-</select>
+<label>اپنی ویڈیو کی کہانی لکھیں</label>
+<textarea id="prompt" placeholder="یہاں اپنی ویڈیو کی تفصیل لکھیں..."></textarea>
 
-<label>Video Duration</label>
+<label>تصویر اپلوڈ کریں</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview">
+
+<label>ویڈیو کا دورانیہ</label>
 <select id="duration">
-<option>30 Seconds</option>
-<option>1 Minute</option>
-<option>2 Minutes</option>
-<option>3 Minutes</option>
+<option value="30">30 سیکنڈ</option>
+<option value="60">1 منٹ</option>
+<option value="120">2 منٹ</option>
+<option value="180">3 منٹ</option>
 </select>
 
-<button onclick="createVideo()">
-✨ Create AI Video
-</button>
+<label>وائس اوور</label>
+<select id="voice">
+<option>اردو مردانہ آواز</option>
+<option>اردو زنانہ آواز</option>
+<option>English Voice</option>
+<option>بغیر آواز</option>
+</select>
+
+<button onclick="generate()">ویڈیو بنائیں ✨</button>
 <p id="status"></p>
 </div>
 
 <div class="card">
-<h3>📁 My Videos</h3>
-<p>Your created videos will appear here.</p>
+<h3>📊 روزانہ ویڈیوز</h3>
+<p>روزانہ کی مقررہ حد: 6 ویڈیوز</p>
+<p>زیادہ سے زیادہ دورانیہ: 3 منٹ</p>
+<p>اصل جنریشن کے لیے AI سروس منسلک ہونا ضروری ہے۔</p>
 </div>
 
+<footer>
+Hamza AI Studio © 2026
+<p>Made with ❤️</p>
+</footer>
+
 <script>
-function createVideo(){
- const prompt=document.getElementById("prompt").value;
+const photo=document.getElementById('photo');
+const preview=document.getElementById('preview');
+
+photo.addEventListener('change',()=>{
+ const file=photo.files[0];
+ if(file){
+  preview.src=URL.createObjectURL(file);
+  preview.style.display='block';
+ }
+});
+
+function generate(){
+ const mode=document.querySelector(
+ 'input[name="mode"]:checked'
+ ).value;
+ const prompt=document.getElementById('prompt').value;
+ const file=photo.files[0];
+
  if(!prompt.trim()){
-  alert("Please write your video story first!");
+  alert('پہلے ویڈیو کی کہانی لکھیں');
   return;
  }
- document.getElementById("status").innerText=
- "Your story is ready for AI video processing.";
+
+ if(mode==='image' && !file){
+  alert('پہلے تصویر اپلوڈ کریں');
+  return;
+ }
+
+ document.getElementById('status').textContent=
+ 'آپ کی تفصیلات تیار ہیں۔ اصل AI ویڈیو بنانے کے لیے ابھی AI سرور منسلک کرنا باقی ہے۔';
 }
 </script>
+
 </body>
 </html>
